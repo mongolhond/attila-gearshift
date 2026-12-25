@@ -132,8 +132,6 @@ python3 eval/compare.py /tmp/ratings.json --show
 
 On these 20 prompts, 85% got exactly the expected grade, the rest got one grade more, and none got less. The rater's instructions name most of these kinds of task as examples, so this shows that it follows its instructions, not how well it judges unfamiliar work.
 
-As a separate check, Attila graded the same 20 prompts without seeing the expected grades: 12 matched the router's grade, and 18 were at most one grade apart.
-
 ## Limits
 
 - Some prompts are hard to place. In testing, nearly all ratings matched the expected grade or came in one grade higher.
