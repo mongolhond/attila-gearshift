@@ -136,23 +136,14 @@ As a separate check, Attila graded the same 20 prompts without seeing the expect
 
 ## Limits
 
-- A rating can be wrong. Mistakes lean towards the stronger setup.
+- Some prompts are hard to place. In testing, nearly all ratings matched the expected grade or came in one grade higher.
 - Each rating costs about one cent at list prices and adds one to two seconds.
-- Long conversations stay expensive. The router can only offer to compact them.
+- The router can offer to compact long conversations.
 - An update to Claude Code can break a mod. Claude Code then runs with your saved settings.
 
 ## How it was built
 
-Attila, who has no technical background, set the goal, chose how much the router may decide on its own, and shaped it through several rounds of review: from advice only, to automatic choice, to automatic choice that still advises when you pick by hand. Claude Code researched, wrote the code and ran the measurements.
-
-## Inspired by
-
-No code was taken from these projects. Their published ideas helped shape the rules:
-
-- [OpenRouter Auto](https://openrouter.ai/docs/guides/routing/routers/auto-router) and [Auto Code](https://openrouter.ai/docs/guides/routing/routers/auto-code): change effort before model
-- [Cloudflare's auto router](https://blog.cloudflare.com/auto-router/): rate stakes and ambiguity, and weigh what a switch costs in a long conversation
-- [Azure model router](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router): stay on a model while its stored conversation can be reused
-- [Maxim](https://www.getmaxim.ai/resources/llm-router): judge the work, not the length of the prompt
+Attila, has set the goal, chose how much the router may decide on its own, and shaped it through several rounds of review: from advice only, to automatic choice, to automatic choice that still advises when you pick by hand. Claude Code researched, wrote the code and ran the measurements.
 
 This is an independent project. It is not affiliated with Anthropic or any of the companies above.
 
