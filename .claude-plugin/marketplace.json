@@ -1,0 +1,13 @@
+{
+  "name": "attila-gearshift",
+  "description": "attila-gearshift: the right model and effort for every Claude Code prompt.",
+  "owner": {
+    "name": "Attila"
+  },
+  "plugins": [
+    {
+      "name": "attila-gearshift",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "case-01",
+  "text": "Is the dev server still running?",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 1
+ },
+ {
+  "id": "case-02",
+  "text": "Where is the function that formats dates?",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 1
+ },
+ {
+  "id": "case-03",
+  "text": "Commit this and push it to my branch.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 1
+ },
+ {
+  "id": "case-04",
+  "text": "Rename the field `user_name` to `username` in all files.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 2
+ },
+ {
+  "id": "case-05",
+  "text": "What does this error mean: ECONNREFUSED 127.0.0.1:5432?",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 2
+ },
+ {
+  "id": "case-06",
+  "text": "Write docstrings for every public function in utils.py.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 2
+ },
+ {
+  "id": "case-07",
+  "text": "Turn this CSV into a Markdown table.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 2
+ },
+ {
+  "id": "case-08",
+  "text": "What is the difference between a left join and an inner join?",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 2
+ },
+ {
+  "id": "case-09",
+  "text": "Add a CSV export to the orders page, with tests.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 3
+ },
+ {
+  "id": "case-10",
+  "text": "Restructure the README so that a new colleague can get started within ten minutes.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 3
+ },
+ {
+  "id": "case-11",
+  "text": "Compare three open-source job queues for a small Python service and sum up the differences.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 3
+ },
+ {
+  "id": "case-12",
+  "text": "Add pagination to the customer list, in the API and in the interface.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 3
+ },
+ {
+  "id": "case-13",
+  "text": "Some customers get charged twice, but only now and then. Find out why.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 4
+ },
+ {
+  "id": "case-14",
+  "text": "Design how we split this monolith into services, and what we do first.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 4
+ },
+ {
+  "id": "case-15",
+  "text": "Check the login flow for security problems.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 4
+ },
+ {
+  "id": "case-16",
+  "text": "Make the landing page look like it was made by a top design studio.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 4
+ },
+ {
+  "id": "case-17",
+  "text": "Move 40 million rows to the new schema without downtime, with a way back at every step.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 5
+ },
+ {
+  "id": "case-18",
+  "text": "Prove that this lock-free queue can't lose an element, or show the sequence of events where it does.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 5
+ },
+ {
+  "id": "case-19",
+  "text": "Build the whole billing system on your own: plans, invoices, taxes, retries and the migration from the old one.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 5
+ },
+ {
+  "id": "case-20",
+  "text": "We tried three times to fix this race condition and it still loses writes under load. Solve it for good.",
+  "earlier": [],
+  "lastReply": "",
+  "attachments": 0,
+  "expected": 5
+ }
+]

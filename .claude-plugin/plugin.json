@@ -1,0 +1,16 @@
+{
+  "name": "attila-gearshift",
+  "version": "1.0.0",
+  "description": "Picks the right model and effort for every Claude Code prompt, and shows the choice in one line above the prompt box.",
+  "author": {
+    "name": "Attila"
+  },
+  "license": "MIT",
+  "keywords": [
+    "model-routing",
+    "cost",
+    "effort",
+    "claude-code"
+  ],
+  "types": "./types/index.d.ts"
+}
