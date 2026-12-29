@@ -47,6 +47,8 @@ The model only judges the prompt: difficulty, stakes, clarity, and whether it st
 | 4 | Bugs, architecture, risky work | Opus, high | high |
 | 5 | The hardest work | Opus, extra high | extra high |
 
+Fable is never chosen automatically. It costs twice as much as Opus per token, and in a small comparison in December 2026 it didn't score measurably higher on six tasks: a security review, debugging, a calendar feature, concurrency puzzles, a route planner and a Markdown converter, which Fable didn't finish within the budget. The `Fable` button is there for when you want it; the effort then goes up to `fableMaxEffort`.
+
 The rules that matter most:
 
 - **Effort before model.** Changing the effort keeps the stored conversation. Changing the model means storing all of it again, so that happens only when it is cheap or when the work needs a stronger model.
@@ -96,7 +98,6 @@ Grades and limits can be changed in `~/.claude/attila-gearshift/policy.json`. Wi
     "5": { "model": "opus", "effort": "xhigh", "inPlace": "xhigh" }
   },
   "fableMaxEffort": "high",
-  "offerFableFor": ["visual design"],
   "cheapBelowTokens": 80000,
   "askToCompactAboveTokens": 150000,
   "rater": { "model": "opus", "effort": "low", "timeoutMs": 4000 },
@@ -114,7 +115,7 @@ Grades and limits can be changed in `~/.claude/attila-gearshift/policy.json`. Wi
 | `hooks/rate.ts` | What the rater is asked, and how its answer is read |
 | `hooks/policy.ts` | The defaults, and how `policy.json` overrides them |
 | `hooks/register.tsx` | The connection to Claude Code: events, the line, `/gearshift` |
-| `tests/` | 79 tests |
+| `tests/` | 78 tests |
 | `eval/` | 20 invented prompts with the grades they should get |
 | `scripts/report.py` | The usage report |
 

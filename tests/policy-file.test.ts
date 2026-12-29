@@ -13,7 +13,6 @@ const EXAMPLE = `{
     "5": { "model": "opus", "effort": "xhigh", "inPlace": "xhigh" }
   },
   "fableMaxEffort": "high",
-  "offerFableFor": ["visual design"],
   "cheapBelowTokens": 80000,
   "askToCompactAboveTokens": 150000,
   "rater": { "model": "opus", "effort": "low", "timeoutMs": 4000 },

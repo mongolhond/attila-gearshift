@@ -11,7 +11,6 @@ export type Policy = {
   mode: Mode
   grades: Grade[]
   fableMaxEffort: Effort
-  offerFableFor: string[]
   cheapBelowTokens: number
   askToCompactAboveTokens: number
   rater: { model: string; effort: Effort; timeoutMs: number }
@@ -28,7 +27,6 @@ export const DEFAULT_POLICY: Policy = {
     { model: 'opus', effort: 'xhigh', inPlace: 'xhigh' },
   ],
   fableMaxEffort: 'high',
-  offerFableFor: ['visual design'],
   cheapBelowTokens: 80_000,
   askToCompactAboveTokens: 150_000,
   // Measured on 125 real prompts: Haiku and Sonnet rated too low or not the same twice; more effort didn't help.
@@ -38,7 +36,7 @@ export const DEFAULT_POLICY: Policy = {
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const effort = (v: unknown, or: Effort): Effort => (EFFORTS.includes(v as Effort) ? (v as Effort) : or)
-// Fable is only ever offered, so a grade can't name it.
+// Fable is only ever a person's choice, so a grade can't name it.
 const autoModel = (v: unknown, or: Model): Model => (MODELS.includes(v as Model) && v !== 'fable' ? (v as Model) : or)
 const count = (v: unknown, or: number): number => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : or)
 
@@ -62,7 +60,6 @@ export function parsePolicy(text: string | undefined): Policy {
       return { model: autoModel(g.model, grade.model), effort: effort(g.effort, grade.effort), inPlace: effort(g.inPlace, grade.inPlace) }
     }),
     fableMaxEffort: effort(raw.fableMaxEffort, d.fableMaxEffort),
-    offerFableFor: Array.isArray(raw.offerFableFor) ? raw.offerFableFor.filter((k): k is string => typeof k === 'string') : d.offerFableFor,
     cheapBelowTokens: count(raw.cheapBelowTokens, d.cheapBelowTokens),
     askToCompactAboveTokens: count(raw.askToCompactAboveTokens, d.askToCompactAboveTokens),
     rater: {

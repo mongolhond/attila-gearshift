@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'claude-code/testing'
 
-import { decide, isCheapMoment, isFableOffered, withPins } from '../hooks/decide'
+import { decide, isCheapMoment, withPins } from '../hooks/decide'
 import type { Pins, Rating, Situation } from '../hooks/decide'
 import { DEFAULT_POLICY as policy, parsePolicy } from '../hooks/policy'
 
@@ -117,14 +117,6 @@ describe('what must never happen', () => {
 })
 
 describe('offers', () => {
-  test('Fable is offered for the hardest work and for visual design', () => {
-    const offered = (r: Rating, pins: Pins = {}) => isFableOffered(decide(r, LONG, pins, 0, policy), r, pins, policy)
-    expect(offered(rating(5))).toBe(true)
-    expect(offered(rating(3, { kind: 'visual design' }))).toBe(true)
-    expect(offered(rating(4))).toBe(false)
-    expect(offered(rating(5), { model: { name: 'fable', from: 'picker' } })).toBe(false)
-    expect(offered(rating(5), { model: { name: 'sonnet', from: 'picker' } })).toBe(false)
-  })
   test('compacting is offered only for a separate task in a long conversation', () => {
     const asks = (more: Partial<Rating>, tokens: number | undefined = 300_000) => decide(rating(2, more), { ...LONG, tokens }, {}, 0, policy).askToCompact
     expect(asks({ newTask: true, needsHistory: false })).toBe(true)

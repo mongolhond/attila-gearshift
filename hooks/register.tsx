@@ -8,7 +8,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Memory, Status } from '../types'
-import { adviceFor, adviceText, decide, EFFORTS, familyOf, isFableOffered, setupName, withPins } from './decide'
+import { adviceFor, adviceText, decide, EFFORTS, familyOf, setupName, withPins } from './decide'
 import type { Decision, Effort, Model, Pins, Rating, Setup, Situation } from './decide'
 import { DEFAULT_POLICY, parsePolicy } from './policy'
 import type { Mode, Policy } from './policy'
@@ -403,7 +403,7 @@ function describe(m: Memory): string {
   const lines = [`${modeOf(m) === 'show' ? 'Would use' : 'In use'}: ${setupName(m.setup)} (grade ${m.setup.grade} of 5).`]
   if (m.pins.model) lines.push(`Model: ${BY[m.pins.model.from]}.`)
   if (m.pins.effort) lines.push(`Effort: ${BY[m.pins.effort.from]}.`)
-  if (adviceText(m, policy)) lines.push(adviceText(m, policy))
+  if (adviceText(m)) lines.push(adviceText(m))
   if (m.rating) {
     const r = m.rating
     lines.push(
@@ -639,14 +639,13 @@ export const register: Register = on => {
     const { model, effort } = m.pins
     const picked = model && effort ? '' : model ? ` Model: ${BY[model.from]}.` : effort ? ` Effort: ${BY[effort.from]}.` : ''
     const why = s.isUnrated ? ' No rating this time.' : m.rating?.reason ? ` ${m.rating.reason}.` : ''
-    const advice = s.isUnrated ? '' : adviceText(m, policy)
-    const isOffered = isFableOffered(m.setup, m.rating, m.pins, policy)
+    const advice = s.isUnrated ? '' : adviceText(m)
     const head = mode === 'show' ? 'Would use' : model && effort ? 'Your pick' : 'Auto'
     return (
       <Box gap="sm" flexWrap="wrap" alignItems="center">
-        <Text><Text bold>{head}: {setupName(m.setup)}.</Text><Text dimColor>{why}{picked}{advice && ` ${advice}`}{isOffered ? ' Fable may do better here.' : ''}</Text></Text>
+        <Text><Text bold>{head}: {setupName(m.setup)}.</Text><Text dimColor>{why}{picked}{advice && ` ${advice}`}</Text></Text>
         {mode === 'show' || model || effort ? auto : <Button key="stronger" label="Stronger" onPress={() => stronger($)} />}
-        {mode === 'show' || familyOf(m.setup.model) === 'fable' ? null : <Button key="fable" label={isOffered ? 'Use Fable' : 'Fable'} onPress={() => useFable($)} />}
+        {mode === 'show' || familyOf(m.setup.model) === 'fable' ? null : <Button key="fable" label="Fable" onPress={() => useFable($)} />}
         {off}
       </Box>
     )

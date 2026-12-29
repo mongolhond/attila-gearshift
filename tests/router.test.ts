@@ -380,7 +380,7 @@ describe('Auto, Stronger, Fable and Off', () => {
   test('Stronger stops at the top and points to Fable', async ($, on) => {
     const c = conversation($, on, { rate: [rated(5)] })
     await c.send('a')
-    expect(await c.line()).toBe('Auto: Opus, extra high. Routine documentation. Fable may do better here. [stronger fable off]')
+    expect(await c.line()).toBe('Auto: Opus, extra high. Routine documentation. [stronger fable off]')
     await c.press('stronger')
     expect(c.w.toasts.at(-1)).toContain('Already at the strongest')
   })
@@ -391,7 +391,7 @@ describe('Auto, Stronger, Fable and Off', () => {
     expect(c.w.commands).toEqual(['/model fable'])
     expect(c.w.toasts.at(-1)).toBe('Fable from your next prompt. That stores 300,000 tokens of conversation again.')
     expect(await c.send('b')).toEqual(['fable high'])
-    expect(await c.line()).toBe('Auto: Fable, high. Routine documentation. Model: your pick. Auto would use Opus, extra high, but Fable may do better here. [auto off]')
+    expect(await c.line()).toBe('Auto: Fable, high. Routine documentation. Model: your pick. Auto would use Opus, extra high. [auto off]')
   })
   test('Fable pressed during a turn waits for the turn to end', async ($, on) => {
     const c = conversation($, on, { ...LONG, rate: [rated(4)] })

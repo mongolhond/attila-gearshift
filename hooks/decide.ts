@@ -112,12 +112,6 @@ export function withPins(setup: Setup, pins: Pins, policy: Policy): Setup {
   return { ...setup, model, effort }
 }
 
-/** Fable is offered, never chosen: for the hardest work, and for kinds of work where it does clearly better. */
-export function isFableOffered(setup: Setup, rating: Rating | null, pins: Pins, policy: Policy): boolean {
-  if (pins.model || familyOf(setup.model) === 'fable') return false
-  return setup.grade === 5 || policy.offerFableFor.includes(rating?.kind ?? '')
-}
-
 const EFFORT_NAMES: Record<Effort, string> = { low: 'low', medium: 'medium', high: 'high', xhigh: 'extra high', max: 'max' }
 export const effortName = (effort: Effort) => EFFORT_NAMES[effort]
 export function modelName(model: string): string {
@@ -127,14 +121,13 @@ export function modelName(model: string): string {
 export const setupName = (setup: { model: string; effort: Effort }) => `${modelName(setup.model)}, ${effortName(setup.effort)}`
 
 /** The advice next to a pick, in words. Empty when nothing is picked, or Claude Code changed the model for a reason of its own. */
-export function adviceText(m: { setup: Setup | null; advice: Advice | null; rating: Rating | null; pins: Pins }, policy: Policy): string {
-  const { setup, advice, rating, pins } = m
+export function adviceText(m: { setup: Setup | null; advice: Advice | null; pins: Pins }): string {
+  const { setup, advice, pins } = m
   if (!setup || !advice || !(pins.model || pins.effort) || pins.model?.from === 'claude-code') return ''
   if (setupName(setup) === setupName(advice)) return 'Auto would pick the same.'
   if (!pins.model) return `Auto would use ${effortName(advice.effort)}.`
-  const isFableFitting = familyOf(setup.model) === 'fable' && isFableOffered(advice, rating, {}, policy)
   return (
-    `Auto would use ${setupName(advice)}${isFableFitting ? ', but Fable may do better here' : ''}.` +
+    `Auto would use ${setupName(advice)}.` +
     (advice.isCostly ? ' Changing the model now costs extra, because this conversation is long.' : '')
   )
 }
